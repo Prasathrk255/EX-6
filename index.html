@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Registration Form with Validation</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0066cc, #33ccff);
+      color: #333;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #004d99;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #004d99;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #0073e6;
+      box-shadow: 0 0 6px rgba(0,115,230,0.2);
+    }
+
+    .gender {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .gender label {
+      font-weight: normal;
+      color: #333;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: -14px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    button {
+      background: #0073e6;
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #005bb5;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>Online Event Registration</h1>
+    <form id="registrationForm" onsubmit="return validateForm()">
+      <label for="fname">Full Name:</label>
+      <input type="text" id="fname" name="fname" placeholder="Enter your full name">
+      <div class="error" id="nameError">Please enter your full name.</div>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email">
+      <div class="error" id="emailError">Please enter a valid email address.</div>
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+      <div class="error" id="phoneError">Please enter a valid 10-digit phone number.</div>
+
+      <label>Gender:</label>
+      <div class="gender">
+        <label><input type="radio" name="gender" value="male"> Male</label>
+        <label><input type="radio" name="gender" value="female"> Female</label>
+        <label><input type="radio" name="gender" value="other"> Other</label>
+      </div>
+      <div class="error" id="genderError">Please select your gender.</div>
+
+      <label for="event">Select Event:</label>
+      <select id="event" name="event">
+        <option value="">--Choose an event--</option>
+        <option value="marathon">Marathon 2025</option>
+        <option value="football">Football Tournament</option>
+        <option value="cricket">Cricket League</option>
+        <option value="tennis">Tennis Open</option>
+      </select>
+      <div class="error" id="eventError">Please select an event.</div>
+
+      <label for="comments">Additional Comments:</label>
+      <textarea id="comments" name="comments" rows="3" placeholder="Any special requests or information"></textarea>
+
+      <button type="submit">Register Now</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Sports Portal Registration. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function validateForm() {
+      let isValid = true;
+
+      // Clear previous errors
+      document.querySelectorAll('.error').forEach(err => err.style.display = 'none');
+
+      const name = document.getElementById('fname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const event = document.getElementById('event').value;
+
+      // Validate name
+      if (name === '') {
+        document.getElementById('nameError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Validate email
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        document.getElementById('emailError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Validate phone number
+      const phonePattern = /^[0-9]{10}$/;
+      if (!phone.match(phonePattern)) {
+        document.getElementById('phoneError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Validate gender
+      if (!gender) {
+        document.getElementById('genderError').style.display = 'block';
+        isValid = false;
+      }
+
+      // Validate event selection
+      if (event === '') {
+        document.getElementById('eventError').style.display = 'block';
+        isValid = false;
+      }
+
+      return isValid;
+    }
+  </script>
+</body>
+</html>
